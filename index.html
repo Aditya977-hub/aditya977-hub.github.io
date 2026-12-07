@@ -3,206 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kumar Aditya Srivastava | Experimental Magnetism & Materials</title>
+  <title>Kumar Aditya Srivastava | Experimental Magnetism &amp; Molecular Spintronics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f8fc;
       --surface: #ffffff;
+      --surface-soft: #f1f5f9;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #1d4ed8;
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
       --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 15% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 10%, rgba(14, 165, 233, 0.07) 0px, transparent 45%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Glassmorphic Header */
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 50;
     }
+
     nav {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
     }
-    nav a {
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
+      font-size: 0.9rem;
       font-weight: 500;
-      margin-left: 1.25rem;
+      transition: color 0.2s ease;
     }
-    nav a:hover { color: var(--accent); }
-    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4rem;
+    }
+
+    /* Hero Section */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 3.25rem;
+      position: relative;
+      overflow: hidden;
     }
-    .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .hero p { color: var(--muted); max-width: 680px; margin-bottom: 1.25rem; }
-    .btn {
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
       font-weight: 500;
     }
-    section { margin-bottom: 3rem; }
-    h2 { font-size: 1.4rem; margin-bottom: 1rem; border-left: 4px solid var(--accent); padding-left: 0.75rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1rem;
+      max-width: 740px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent); }
-    .scicomm-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-    .states {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin: 1.25rem 0;
-    }
-    .state-pill {
-      flex: 1 1 240px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 1rem;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
+
+    .hero p {
       color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 1.75rem;
     }
-  </style>
-</head>
-<body>
-  <header>
-    <nav>
-      <strong>Kumar Aditya Srivastava</strong>
-      <div>
-        <a href="#research">Research</a>
-        <a href="#scicomm">Science Outreach</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <div class="hero">
-      <h1>Experimental Magnetism &amp; Quantum Materials</h1>
-      <p>
-        M.Sc. in Applied Physics specializing in SQUID magnetometry, polarized neutron scattering,
-        and nanomaterials characterization for molecular magnetism and spintronics.
-      </p>
-      <a class="btn" href="#scicomm">Read Science Explainer</a>
-    </div>
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
 
-    <section id="research">
-      <h2>Core Experimental &amp; Computational Toolkit</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Magnetometry &amp; Cryogenics</h3>
-          <p>Variable-field, low-temperature SQUID magnetometry (MPMS3) to resolve magnetic ordering, hysteresis, and spin-state transitions.</p>
-        </div>
-        <div class="card">
-          <h3>Scattering &amp; Spectroscopy</h3>
-          <p>Polarized small-angle neutron scattering (SANSPOL at ILL), Raman spectroscopy, XRD, and HRTEM for phase and interface analysis.</p>
-        </div>
-        <div class="card">
-          <h3>Data Modeling &amp; Open Science</h3>
-          <p>Quantitative analysis and Rietveld refinement using Python, OriginPro, FullProf, and SASView following FAIR data standards.</p>
-        </div>
-      </div>
-    </section>
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
 
-    <section id="scicomm">
-      <h2> Molecular Magnetic Switches</h2>
-      <div class="scicomm-box">
-        <h3>What Are Spin-Crossover (SCO) Materials?</h3>
-        <p>
-          Imagine a single molecule acting like a microscopic binary switch. Certain transition-metal complexes—such as
-          iron(III) and manganese(III) compounds—can reversibly toggle between two distinct electronic configurations
-          when nudged by temperature, light, or pressure.
-        </p>
-        <div class="states">
-          <div class="state-pill">
-            <strong>Low-Spin State (OFF / 0)</strong><br />
-            Electrons pair up tightly in lower energy orbitals, reducing net magnetic moment and shrinking metal-ligand bond lengths.
-          </div>
-          <div class="state-pill">
-            <strong>High-Spin State (ON / 1)</strong><br />
-            Electrons occupy higher orbitals with parallel spins, increasing magnetism and shifting optical color and conductance.
-          </div>
-        </div>
-        <p>
-          By anchoring these bistable molecules onto graphene and thin-film surfaces, researchers aim to build ultra-dense
-          molecular memory and low-power spintronic devices.
-        </p>
-      </div>
-    </section>
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+    }
 
-    <section id="outreach">
-      <h2>Science Outreach &amp; Research Preparation</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>IAPS &amp; IYPL (2022) Outreach</h3>
-          <p>
-            Active member of the International Association of Physics Students (IAPS) and volunteer for the
-            International Year of Light (IYPL 2022), helping prepare physics questions and presentation
-            materials and reviewing participant answers.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Focused Skill &amp; Research Development</h3>
-          <p>
-            Dedicated recent study and analytical work to strengthening data workflows, physical
-            characterization knowledge, and clear communication of condensed-matter concepts.
-          </p>
-        </div>
-      </div>
-    </section>
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      transition: background 0.18s ease;
+    }
 
-    <section id="contact">
-      <h2>Contact &amp; Links</h2>
-      <div class="card">
-        <p><strong>Email:</strong> kadityasri@gmail.com</p>
-        <p><strong>Research Experience:</strong> Charles University (Prague) &bull; ILL Grenoble &bull; NIT Patna</p>
-      </div>
-    </section>
-  </main>
+    .btn-secondary:hover { background: #e2e8f0; }
 
-  <footer>
-    Designed and built with semantic HTML5 &amp; responsive CSS Grid &bull; 2026
-  </footer>
-</body>
-</html>
+    /* Section Headings */
+    section { margin-bottom: 3.5rem; }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.65rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
