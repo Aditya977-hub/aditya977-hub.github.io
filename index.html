@@ -499,7 +499,7 @@
       <span class="eyebrow">M.Sc. Applied Physics &bull; Experimental Condensed Matter</span>
       <h1>Probing Spin Transitions &amp; Nanoscale Interfaces in Quantum Materials</h1>
       <p>
-        Experimental physicist specializing in SQUID magnetometry, polarized neutron scattering, and thin-film
+        Experimental physicist specializing in SQUID magnetometry, polarized neutron scattering, and nanomterials
         structural characterization—bridging molecular magnetism with clear, accessible science communication.
       </p>
       <div class="hero-actions">
@@ -548,10 +548,9 @@
           </div>
         </div>
         <div class="card" data-category="comp">
-          <h3>Modeling &amp; FAIR Workflows</h3>
+          <h3>Data analysis</h3>
           <p>
-            Quantitative structural refinement, small-angle scattering fits, and reproducible data
-            pipelines structured for open-science collaboration.
+          Structural refinement, magnetic properties, neutron data.
           </p>
           <div class="pill-row">
             <span class="tech-pill">Python</span>
@@ -563,53 +562,7 @@
       </div>
     </section>
 
-    <section id="scicomm">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">02 / Science Communication</span>
-          <h2>How Molecules Act Like Magnetic Switches</h2>
-        </div>
-      </div>
-      <div class="scicomm-panel">
-        <div class="scicomm-top">
-          <h3>Spin-Crossover (SCO) Explained</h3>
-          <button class="toggle-btn" id="spinToggle" type="button" onclick="toggleSpinState()">
-            Switch Stimulus: Apply Heat / Light &rarr;
-          </button>
-        </div>
-        <p style="color: var(--muted);">
-          Certain transition-metal complexes—such as iron(III) and manganese(III) compounds—can reversibly
-          toggle between two distinct electronic states when triggered by temperature, light, or pressure.
-        </p>
-        <div class="status-banner" id="spinStatus">
-          Active Regime: Low-Spin (LS) &bull; Compact coordination sphere &bull; Low magnetic moment
-        </div>
-
-        <div class="states-grid">
-          <div class="state-card active-ls" id="cardLS">
-            <span class="state-badge" style="color: var(--teal);">State 0 &bull; Low-Spin (LS)</span>
-            <h4>Paired Electrons &bull; Weak Magnetism</h4>
-            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
-              At lower temperatures, electrons pair up in lower-energy orbitals. Metal–ligand bonds contract,
-              resulting in minimal net magnetic moment and distinct optical absorption.
-            </p>
-          </div>
-          <div class="state-card" id="cardHS">
-            <span class="state-badge" style="color: var(--accent);">State 1 &bull; High-Spin (HS)</span>
-            <h4>Unpaired Spins &bull; Strong Magnetism</h4>
-            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
-              Under thermal or optical excitation, electrons occupy higher orbitals with parallel spins—expanding
-              bond lengths and switching magnetic susceptibility and electrical conductance.
-            </p>
-          </div>
-        </div>
-
-        <p style="color: var(--muted); font-size: 0.95rem;">
-          Integrating these bistable molecules onto graphene and thin-film surfaces opens pathways toward
-          ultra-dense molecular memory and low-power spintronic devices.
-        </p>
-      </div>
-    </section>
+    
 
     <section id="thesis">
       <div class="section-header">
@@ -672,6 +625,54 @@
             magnetometry data workflows, and clear visual communication for interdisciplinary research teams.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section id="scicomm">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">02 / Science Communication</span>
+          <h2>How Molecules Act Like Magnetic Switches</h2>
+        </div>
+      </div>
+      <div class="scicomm-panel">
+        <div class="scicomm-top">
+          <h3>Spin-Crossover (SCO) Explained</h3>
+          <button class="toggle-btn" id="spinToggle" type="button" onclick="toggleSpinState()">
+            Switch Stimulus: Apply Heat / Light &rarr;
+          </button>
+        </div>
+        <p style="color: var(--muted);">
+          Certain transition-metal complexes—such as iron(III) and manganese(III) compounds—can reversibly
+          toggle between two distinct electronic states when triggered by temperature, light, or pressure.
+        </p>
+        <div class="status-banner" id="spinStatus">
+          Active Regime: Low-Spin (LS) &bull; Compact coordination sphere &bull; Low magnetic moment
+        </div>
+
+        <div class="states-grid">
+          <div class="state-card active-ls" id="cardLS">
+            <span class="state-badge" style="color: var(--teal);">State 0 &bull; Low-Spin (LS)</span>
+            <h4>Paired Electrons &bull; Weak Magnetism</h4>
+            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
+              At lower temperatures, electrons pair up in lower-energy orbitals. Metal–ligand bonds contract,
+              resulting in minimal net magnetic moment and distinct optical absorption.
+            </p>
+          </div>
+          <div class="state-card" id="cardHS">
+            <span class="state-badge" style="color: var(--accent);">State 1 &bull; High-Spin (HS)</span>
+            <h4>Unpaired Spins &bull; Strong Magnetism</h4>
+            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
+              Under thermal or optical excitation, electrons occupy higher orbitals with parallel spins—expanding
+              bond lengths and switching magnetic susceptibility and electrical conductance.
+            </p>
+          </div>
+        </div>
+
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          Integrating these bistable molecules onto graphene and thin-film surfaces opens pathways toward
+          ultra-dense molecular memory and low-power spintronic devices.
+        </p>
       </div>
     </section>
 
