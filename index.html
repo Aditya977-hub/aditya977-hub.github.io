@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #faf6f0;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1e3a8a;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --border: #e2e8f0;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --surface-soft: #f3ece1;
+      --text: #1c1917;
+      --muted: #57534e;
+      --primary: #115e59;
+      --accent: #c2410c;
+      --accent-soft: #ffedd5;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --border: #e7e0d5;
+      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 14px 34px rgba(28, 25, 23, 0.07);
     }
 
     * {
@@ -38,18 +38,18 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(at 15% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
-        radial-gradient(at 85% 10%, rgba(14, 165, 233, 0.07) 0px, transparent 45%);
+        radial-gradient(at 12% 0%, rgba(194, 65, 12, 0.08) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(17, 94, 89, 0.09) 0px, transparent 48%);
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(250, 246, 240, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -80,14 +80,15 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      background: linear-gradient(135deg, var(--accent), var(--primary));
       display: inline-block;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.4rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .nav-links a {
@@ -122,12 +123,12 @@
     .hero::after {
       content: "";
       position: absolute;
-      top: -60px;
-      right: -60px;
+      top: -65px;
+      right: -65px;
       width: 240px;
       height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.08), transparent 70%);
+      background: radial-gradient(circle, rgba(194, 65, 12, 0.08), transparent 70%);
       pointer-events: none;
     }
 
@@ -136,8 +137,8 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--accent-soft);
+      color: var(--primary);
+      background: var(--teal-soft);
       display: inline-block;
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
@@ -169,20 +170,23 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: linear-gradient(135deg, var(--accent), #9a3412);
       color: #ffffff;
       padding: 0.7rem 1.35rem;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(194, 65, 12, 0.24);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-block;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 6px 20px rgba(194, 65, 12, 0.32);
     }
 
     .btn-secondary {
@@ -194,11 +198,13 @@
       font-weight: 600;
       font-size: 0.92rem;
       border: 1px solid var(--border);
+      cursor: pointer;
       transition: background 0.18s ease;
+      display: inline-block;
     }
 
     .btn-secondary:hover {
-      background: #e2e8f0;
+      background: #e7e0d5;
     }
 
     section {
@@ -206,6 +212,11 @@
     }
 
     .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
       margin-bottom: 1.5rem;
     }
 
@@ -224,6 +235,31 @@
       font-size: 1.65rem;
       letter-spacing: -0.015em;
       color: var(--text);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .grid-3 {
@@ -250,7 +286,11 @@
     .card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: #d6cec2;
+    }
+
+    .card.hidden-card {
+      display: none;
     }
 
     .card h3 {
@@ -293,10 +333,10 @@
     .scicomm-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .scicomm-panel h3 {
@@ -309,9 +349,9 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.8rem;
       font-weight: 500;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
+      background: var(--teal-soft);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
       padding: 0.55rem 1rem;
       border-radius: 999px;
       cursor: pointer;
@@ -319,15 +359,31 @@
     }
 
     .toggle-btn:hover {
-      background: var(--accent);
+      background: var(--primary);
       color: #ffffff;
+    }
+
+    .status-banner {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--primary);
+      margin-top: 1rem;
+      display: inline-block;
+    }
+
+    .status-banner.hs-mode {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .states-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.15rem;
-      margin: 1.5rem 0;
+      margin: 1.4rem 0;
     }
 
     .state-card {
@@ -336,21 +392,21 @@
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
       transition: all 0.25s ease;
-      opacity: 0.68;
+      opacity: 0.65;
     }
 
     .state-card.active-ls {
       opacity: 1;
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
     }
 
     .state-card.active-hs {
       opacity: 1;
-      background: var(--amber-soft);
-      border-color: #f59e0b;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.14);
     }
 
     .state-badge {
@@ -361,6 +417,49 @@
       letter-spacing: 0.05em;
       display: inline-block;
       margin-bottom: 0.45rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.15rem;
+    }
+
+    .quick-note-box {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .quick-note-box.open {
+      display: block;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+      margin-bottom: 0.75rem;
     }
 
     footer {
@@ -404,18 +503,26 @@
         structural characterization—bridging molecular magnetism with clear, accessible science communication.
       </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#scicomm">Interactive Spin-Crossover Explainer</a>
-        <a class="btn-secondary" href="#research">Explore Experimental Methods</a>
+        <a class="btn-primary" href="#contact">Contact</a>
+        <a class="btn-secondary" href="#scicomm">Interactive Spin-Crossover Explainer</a>
+        <a class="btn-secondary" href="#research">Explore Toolkit</a>
       </div>
     </div>
 
     <section id="research">
       <div class="section-header">
-        <span class="section-tag">01 / Instrumentation &amp; Analysis</span>
-        <h2>Experimental &amp; Computational Toolkit</h2>
+        <div>
+          <span class="section-tag">01 / Instrumentation &amp; Analysis</span>
+          <h2>Experimental &amp; Computational Toolkit</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter toolkit">
+          <button class="filter-btn active" type="button" onclick="filterToolkit('all', this)">All</button>
+          <button class="filter-btn" type="button" onclick="filterToolkit('exp', this)">Magnetometry &amp; Scattering</button>
+          <button class="filter-btn" type="button" onclick="filterToolkit('comp', this)">Data &amp; Modeling</button>
+        </div>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card" data-category="exp">
           <h3>Magnetometry &amp; Cryogenics</h3>
           <p>
             Low-temperature, variable-field magnetic measurements to resolve spin-state switching,
@@ -427,7 +534,7 @@
             <span class="tech-pill">Hysteresis</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-category="exp">
           <h3>Scattering &amp; Spectroscopy</h3>
           <p>
             Probing nanoscale magnetic correlations, lattice structure, and surface/interface integrity
@@ -440,7 +547,7 @@
             <span class="tech-pill">HRTEM</span>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-category="comp">
           <h3>Modeling &amp; FAIR Workflows</h3>
           <p>
             Quantitative structural refinement, small-angle scattering fits, and reproducible data
@@ -458,8 +565,10 @@
 
     <section id="scicomm">
       <div class="section-header">
-        <span class="section-tag">02 / Science Communication</span>
-        <h2>How Molecules Act Like Magnetic Switches</h2>
+        <div>
+          <span class="section-tag">02 / Science Communication</span>
+          <h2>How Molecules Act Like Magnetic Switches</h2>
+        </div>
       </div>
       <div class="scicomm-panel">
         <div class="scicomm-top">
@@ -471,5 +580,215 @@
         <p style="color: var(--muted);">
           Certain transition-metal complexes—such as iron(III) and manganese(III) compounds—can reversibly
           toggle between two distinct electronic states when triggered by temperature, light, or pressure.
-          Click the button above to toggle between the two molecular states:
         </p>
+        <div class="status-banner" id="spinStatus">
+          Active Regime: Low-Spin (LS) &bull; Compact coordination sphere &bull; Low magnetic moment
+        </div>
+
+        <div class="states-grid">
+          <div class="state-card active-ls" id="cardLS">
+            <span class="state-badge" style="color: var(--teal);">State 0 &bull; Low-Spin (LS)</span>
+            <h4>Paired Electrons &bull; Weak Magnetism</h4>
+            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
+              At lower temperatures, electrons pair up in lower-energy orbitals. Metal–ligand bonds contract,
+              resulting in minimal net magnetic moment and distinct optical absorption.
+            </p>
+          </div>
+          <div class="state-card" id="cardHS">
+            <span class="state-badge" style="color: var(--accent);">State 1 &bull; High-Spin (HS)</span>
+            <h4>Unpaired Spins &bull; Strong Magnetism</h4>
+            <p style="font-size: 0.92rem; color: var(--muted); margin-top: 0.35rem;">
+              Under thermal or optical excitation, electrons occupy higher orbitals with parallel spins—expanding
+              bond lengths and switching magnetic susceptibility and electrical conductance.
+            </p>
+          </div>
+        </div>
+
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          Integrating these bistable molecules onto graphene and thin-film surfaces opens pathways toward
+          ultra-dense molecular memory and low-power spintronic devices.
+        </p>
+      </div>
+    </section>
+
+    <section id="thesis">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">02 / M.Sc. Thesis &amp; Lab Experience</span>
+          <h2>Master&rsquo;s Thesis &amp; Research in Prague</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>M.Sc. Thesis &mdash; Charles University, Prague</h3>
+          <p style="margin-bottom: 0.6rem;">
+            <strong>Topic:</strong> [Insert your M.Sc. thesis title or core focus, e.g., Magnetic and Structural Characterization of Functional Nanostructures]
+          </p>
+          <p>
+            Investigated [describe the material system or phenomenon in 1 sentence], combining low-temperature
+            magnetometry with structural and spectroscopic probes to correlate nanoscale morphology with magnetic response.
+          </p>
+          <div class="pill-row">
+            <span class="tech-pill">Charles University</span>
+            <span class="tech-pill">M.Sc. Thesis</span>
+            <span class="tech-pill">Magnetic Characterization</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Experimental Contributions &amp; Scattering Work</h3>
+          <p>
+            Performed variable-field SQUID measurements, structural refinement, and small-angle polarized
+            neutron scattering (SANSPOL) analysis—building reproducible workflows to separate nuclear and
+            magnetic contributions at the nanoscale.
+          </p>
+          <div class="pill-row">
+            <span class="tech-pill">ILL Grenoble Data</span>
+            <span class="tech-pill">SQUID</span>
+            <span class="tech-pill">SANSPOL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="outreach">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">03 / Community &amp; Preparation</span>
+          <h2>Physics Outreach &amp; Research Readiness</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>IAPS Member &amp; IYPL Volunteer (2022)</h3>
+          <p>
+            As a member of the International Association of Physics Students (IAPS) and volunteer for the
+            International Year of Light (IYPL 2022), contributed to student-focused physics outreach by
+            preparing conceptual questions, developing presentation materials, and reviewing participant answers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Research &amp; Analytical Skill Development</h3>
+          <p>
+            Dedicated focused academic preparation to strengthening scientific programming, scattering and
+            magnetometry data workflows, and clear visual communication for interdisciplinary research teams.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">04 / Connect</span>
+          <h2>Contact &amp; Research Profile</h2>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin-bottom: 0.45rem;"><strong>Email:</strong> <span id="emailText">kadityasri@gmail.com</span></p>
+        <p style="margin-bottom: 0.45rem;"><strong>Research Affiliations:</strong> Charles University (Prague) &bull; Institut Laue-Langevin (Grenoble) &bull; NIT Patna</p>
+        <p><strong>Interests:</strong> Molecular Magnetism, Spin-Crossover Thin Films, Neutron &amp; X-Ray Scattering, Open Science</p>
+
+        <div class="contact-actions">
+          <button class="btn-primary" type="button" onclick="toggleMessageBox()">Send a Quick Note</button>
+          <button class="btn-secondary" type="button" id="copyEmailBtn" onclick="copyEmail()">Copy Email Address</button>
+          <a class="btn-secondary" href="mailto:kadityasri@gmail.com">Open Mail App</a>
+        </div>
+
+        <div class="quick-note-box" id="quickNoteBox">
+          <form onsubmit="sendQuickMail(event)">
+            <div class="form-row">
+              <input type="text" id="senderName" placeholder="Your name or institution" required />
+              <input type="text" id="senderSubject" placeholder="Subject (e.g., Research collaboration)" required />
+            </div>
+            <textarea id="senderMessage" placeholder="Write your message here..." required></textarea>
+            <button class="btn-primary" type="submit">Compose in Email Client</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Designed &amp; built with semantic HTML5, responsive CSS Grid, and vanilla JavaScript &bull; Kumar Aditya Srivastava (2026)
+  </footer>
+
+  <script>
+    var isHighSpin = false;
+
+    function toggleSpinState() {
+      isHighSpin = !isHighSpin;
+      var cardLS = document.getElementById("cardLS");
+      var cardHS = document.getElementById("cardHS");
+      var btn = document.getElementById("spinToggle");
+      var status = document.getElementById("spinStatus");
+
+      if (isHighSpin) {
+        cardLS.classList.remove("active-ls");
+        cardHS.classList.add("active-hs");
+        btn.innerHTML = "Switch Stimulus: Cool Down &rarr;";
+        status.className = "status-banner hs-mode";
+        status.innerHTML = "Active Regime: High-Spin (HS) &bull; Expanded bond lengths &bull; Elevated magnetic moment";
+      } else {
+        cardHS.classList.remove("active-hs");
+        cardLS.classList.add("active-ls");
+        btn.innerHTML = "Switch Stimulus: Apply Heat / Light &rarr;";
+        status.className = "status-banner";
+        status.innerHTML = "Active Regime: Low-Spin (LS) &bull; Compact coordination sphere &bull; Low magnetic moment";
+      }
+    }
+
+    function filterToolkit(category, btnEl) {
+      var cards = document.querySelectorAll("#research .card");
+      var buttons = document.querySelectorAll(".filter-btn");
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      if (btnEl) {
+        btnEl.classList.add("active");
+      }
+
+      for (var j = 0; j < cards.length; j++) {
+        var cardCat = cards[j].getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+          cards[j].classList.remove("hidden-card");
+        } else {
+          cards[j].classList.add("hidden-card");
+        }
+      }
+    }
+
+    function copyEmail() {
+      var email = "kadityasri@gmail.com";
+      var btn = document.getElementById("copyEmailBtn");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy Email Address"; }, 2000);
+        }, function () {
+          btn.textContent = email;
+        });
+      } else {
+        btn.textContent = email;
+      }
+    }
+
+    function toggleMessageBox() {
+      var box = document.getElementById("quickNoteBox");
+      box.classList.toggle("open");
+    }
+
+    function sendQuickMail(e) {
+      e.preventDefault();
+      var name = encodeURIComponent(document.getElementById("senderName").value.trim());
+      var subject = encodeURIComponent(document.getElementById("senderSubject").value.trim());
+      var body = encodeURIComponent(
+        document.getElementById("senderMessage").value.trim() + "\n\nFrom: " + decodeURIComponent(name)
+      );
+      window.location.href = "mailto:kadityasri@gmail.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
+
+</body>
+</html>
