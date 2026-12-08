@@ -6,7 +6,7 @@
   <title>Kumar Aditya Srivastava | Experimental Magnetism &amp; Molecular Spintronics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f8fc;
@@ -24,8 +24,15 @@
       --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -38,12 +45,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Glassmorphic Header */
     header {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -92,7 +98,9 @@
       transition: color 0.2s ease;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
     main {
       max-width: 1020px;
@@ -100,7 +108,6 @@
       padding: 2.75rem 1.5rem 4rem;
     }
 
-    /* Hero Section */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -190,10 +197,13 @@
       transition: background 0.18s ease;
     }
 
-    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
 
-    /* Section Headings */
-    section { margin-bottom: 3.5rem; }
+    section {
+      margin-bottom: 3.5rem;
+    }
 
     .section-header {
       margin-bottom: 1.5rem;
@@ -216,6 +226,250 @@
       color: var(--text);
     }
 
-    /* Cards & Grids */
     .grid-3 {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tech-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .scicomm-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scicomm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .scicomm-panel h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .toggle-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin: 1.5rem 0;
+    }
+
+    .state-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      transition: all 0.25s ease;
+      opacity: 0.68;
+    }
+
+    .state-card.active-ls {
+      opacity: 1;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+    }
+
+    .state-card.active-hs {
+      opacity: 1;
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+    }
+
+    .state-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2rem 1.5rem; }
+      .scicomm-panel { padding: 1.65rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Kumar Aditya Srivastava</span>
+      </div>
+      <div class="nav-links">
+        <a href="#research">Toolkit</a>
+        <a href="#scicomm">Spin-Crossover</a>
+        <a href="#outreach">Outreach</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="eyebrow">M.Sc. Applied Physics &bull; Experimental Condensed Matter</span>
+      <h1>Probing Spin Transitions &amp; Nanoscale Interfaces in Quantum Materials</h1>
+      <p>
+        Experimental physicist specializing in SQUID magnetometry, polarized neutron scattering, and thin-film
+        structural characterization—bridging molecular magnetism with clear, accessible science communication.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#scicomm">Interactive Spin-Crossover Explainer</a>
+        <a class="btn-secondary" href="#research">Explore Experimental Methods</a>
+      </div>
+    </div>
+
+    <section id="research">
+      <div class="section-header">
+        <span class="section-tag">01 / Instrumentation &amp; Analysis</span>
+        <h2>Experimental &amp; Computational Toolkit</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Magnetometry &amp; Cryogenics</h3>
+          <p>
+            Low-temperature, variable-field magnetic measurements to resolve spin-state switching,
+            thermal hysteresis, and magnetic ordering in functional materials.
+          </p>
+          <div class="pill-row">
+            <span class="tech-pill">SQUID (MPMS3)</span>
+            <span class="tech-pill">Cryogenics</span>
+            <span class="tech-pill">Hysteresis</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Scattering &amp; Spectroscopy</h3>
+          <p>
+            Probing nanoscale magnetic correlations, lattice structure, and surface/interface integrity
+            across bulk crystals and thin-film architectures.
+          </p>
+          <div class="pill-row">
+            <span class="tech-pill">SANSPOL</span>
+            <span class="tech-pill">Raman</span>
+            <span class="tech-pill">XRD</span>
+            <span class="tech-pill">HRTEM</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Modeling &amp; FAIR Workflows</h3>
+          <p>
+            Quantitative structural refinement, small-angle scattering fits, and reproducible data
+            pipelines structured for open-science collaboration.
+          </p>
+          <div class="pill-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">FullProf</span>
+            <span class="tech-pill">SASView</span>
+            <span class="tech-pill">OriginPro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scicomm">
+      <div class="section-header">
+        <span class="section-tag">02 / Science Communication</span>
+        <h2>How Molecules Act Like Magnetic Switches</h2>
+      </div>
+      <div class="scicomm-panel">
+        <div class="scicomm-top">
+          <h3>Spin-Crossover (SCO) Explained</h3>
+          <button class="toggle-btn" id="spinToggle" type="button" onclick="toggleSpinState()">
+            Switch Stimulus: Apply Heat / Light &rarr;
+          </button>
+        </div>
+        <p style="color: var(--muted);">
+          Certain transition-metal complexes—such as iron(III) and manganese(III) compounds—can reversibly
+          toggle between two distinct electronic states when triggered by temperature, light, or pressure.
+          Click the button above to toggle between the two molecular states:
+        </p>
